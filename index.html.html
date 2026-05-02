@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> pizza king | Fast Food Menu</title>
+    
+    <style>
+        /* General Setup */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+    direction: rtl; /* Sets text direction to Right-to-Left for Arabic */
+}
+
+/* Header & Footer */
+header, footer {
+    background-color: #e67e22; /* Pizza Orange */
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+}
+
+/* Container */
+main {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Menu List */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    background: #fff;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-left: 5px solid #e67e22;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Form Styling */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Crucial for padding */
+}
+
+/* The Button */
+button {
+    background-color: #25d366; /* WhatsApp Green */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #128c7e;
+}
+
+/* Adjustments for English text in Header/Menu */
+header h1, header p, section h2, .menu-item-en {
+    direction: ltr; 
+}
+
+h2 {
+    color: #d35400;
+    border-bottom: 2px solid #f1c40f;
+    padding-bottom: 5px;
+}
+        body {
+            background-color: #f9f9f9;
+            font-family: sans-serif;
+            direction: rtl;
+        }
+        header {
+            background-color: #e67e22;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        /* ... and so on */
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to pizza king </h1>
+        <p>Delicious food delivered fast!</p>
+    </header>
+
+    <hr>
+
+    <main>
+        <section>
+            <h2>Our Menu</h2>
+            <ul>
+                <li>
+                    <strong>Pizza</strong> — 400 DA
+                </li>
+                <li>
+                    <strong>Tacos</strong> — 450 DA
+                </li>
+                <li>
+                    <strong>Burger</strong> — 300 DA
+                </li>
+                <li>
+                    <strong>Sandwich</strong> — 250 DA
+                </li>
+            </ul>
+        </section>
+    <hr>
+<div>
+    <section>
+    <h2>اطلب الآن عبر الواتساب</h2>
+    <form id="orderForm">
+        <div>
+            <label for="client-name">الاسم الكامل:</label>
+            <input type="text" id="client-name" required placeholder="أدخل اسمك هنا">
+        </div>
+
+        <br>
+
+        <div>
+            <label for="phone">رقم الهاتف:</label>
+            <input type="tel" id="phone" required placeholder="05XX XX XX XX">
+        </div>
+
+        <br>
+
+        <div>
+            <label for="item-select">اختر الوجبة:</label>
+            <select id="item-select">
+                <option value="بيتزا (400 DA)">بيتزا (400 DA)</option>
+                <option value="تاكوس (450 DA)">تاكوس (450 DA)</option>
+                <option value="برغر (300 DA)">برغر (300 DA)</option>
+                <option value="ساندويتش (250 DA)">ساندويتش (250 DA)</option>
+            </select>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="quantity">الكمية:</label>
+            <input type="number" id="quantity" min="1" value="1">
+        </div>
+
+        <br>
+
+        <div>
+            <label for="address">عنوان التوصيل:</label><br>
+            <textarea id="address" rows="3" required placeholder="اكتب عنوانك بالتفصيل..."></textarea>
+        </div>
+
+        <br>
+
+        <button type="button" onclick="sendToWhatsApp()">إرسال الطلب عبر واتساب</button>
+    </form>
+</section>
+</div>
+
+       
+
+    </main>
+<script>
+function sendToWhatsApp() {
+    // 1. ضع رقم هاتف صاحب المطعم هنا (مثال:)
+    const restaurantPhone = "213772854694"; 
+
+    // 2. الحصول على القيم من النموذج
+    const name = document.getElementById('client-name').value;
+    const phone = document.getElementById('phone').value;
+    const item = document.getElementById('item-select').value;
+    const qty = document.getElementById('quantity').value;
+    const address = document.getElementById('address').value;
+
+    // 3. التأكد أن الحقول ليست فارغة
+    if (name == "" || phone == "" || address == "") {
+        alert("يرجى ملء جميع الخانات الأساسية!");
+        return;
+    }
+
+    // 4. تجهيز نص الرسالة
+    const message = `*طلب جديد من الموقع*%0A` +
+                    `--------------------------%0A` +
+                    `*الاسم:* ${name}%0A` +
+                    `*الهاتف:* ${phone}%0A` +
+                    `*الوجبة:* ${item}%0A` +
+                    `*الكمية:* ${qty}%0A` +
+                    `*العنوان:* ${address}`;
+
+    // 5. فتح رابط واتساب
+    const whatsappURL = `https://wa.me/${restaurantPhone}?text=${message}`;
+    window.open(whatsappURL, '_blank').focus();
+}
+</script>
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Quick Bites Fast Food. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
